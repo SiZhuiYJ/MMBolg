@@ -1,15 +1,23 @@
 <script setup lang="ts">
 import { menuList, handleMenuClick, isActive } from './index'
+import { useRoute } from 'vue-router'
+// 判断当前路由的根路由
+const route = useRoute()
+const activeMenu = (path: string) => {
+    const rootSegment = '/' + route.path.split('/')[1]
+    console.log('rootSegment', rootSegment)
+    return path === rootSegment
+}
 </script>
 
 <template>
     <ul class="list">
         <li v-for="(value, index) in menuList" :key="value.path" :index="index" @click="handleMenuClick(value.path)"
-            :class="{ 'is-active': isActive(value.path) }">
+            :class="{ 'is-active': activeMenu(value.path) }">
             {{ value.name }}</li>
     </ul>
 </template>
-<style lang="scss">
+<style scoped lang="scss">
 ul {
     display: flex;
     align-items: center;

@@ -51,7 +51,7 @@ import { ref, useTemplateRef, onMounted, onUnmounted, nextTick } from 'vue'
     bottom: 0;
     left: 0;
     right: 0;
-    z-index: 0;
+    z-index: 10001;
     border-radius: var(--inset-x);
     pointer-events: none;
     /* 背景不挡交互 */
@@ -76,12 +76,11 @@ import { ref, useTemplateRef, onMounted, onUnmounted, nextTick } from 'vue'
 /* 内容层：压在背景之上，不受背景缩进影响 */
 .header>* {
     position: relative;
-    z-index: 1;
+    z-index: 10002;
 }
 
 .main {
-
-    
+    margin-top: var(--header-h);
 }
 
 .footer {

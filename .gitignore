@@ -1,0 +1,72 @@
+# =========================
+# Node / 前端 (web)
+# =========================
+node_modules/
+dist/
+build/
+.vite/
+.cache/
+coverage/
+*.local
+
+# 环境变量（保留示例文件）
+.env
+.env.*
+!.env.example
+
+# 包管理器日志
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# =========================
+# .NET / 后端 (api)
+# =========================
+bin/
+obj/
+packages/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+project.lock.json
+*.nupkg
+*.pdb
+*.cache
+
+# Visual Studio 本地缓存/索引（解决 .vsidx 权限问题）
+.vs/
+
+# =========================
+# IDE / 编辑器
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# =========================
+# SQL 备份与转储
+# 保留普通 schema/初始化 SQL，忽略旧备份和 dump
+# =========================
+sql/old/
+*dump*.sql
+*.sql.bak
+*.bak
+
+# =========================
+# 日志 / 临时文件
+# =========================
+logs/
+*.log
+tmp/
+temp/
+
+# =========================
+# 操作系统文件
+# =========================
+.DS_Store
+Thumbs.db
+Desktop.ini

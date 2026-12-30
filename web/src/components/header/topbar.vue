@@ -34,9 +34,10 @@ onMounted(() => {
         </div>
     </div>
 </template>
-<style scoped>
+<style scoped lang="scss">
 .topbar {
     --inset-x: calc((1 - var(--hero-progress, 1)) * 10px);
+    z-index: 10002;
     height: 100%;
     width: 100%;
     display: flex;
