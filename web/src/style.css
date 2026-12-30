@@ -1,0 +1,55 @@
+:root {
+  --header-h: 56px;
+  --control-size: 42px;
+  --theme-color: rgb(227, 192, 223);
+  --theme-color-strong: #ff8df2;
+  --theme-color-muted: #ffe8fc;
+  --text: #000;
+  --text-strong: #fff;
+  --bg: #fff;
+  --border: #e5e4e7;
+  color: var(--text);
+  background: var(--bg);
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #9ca3af;
+    --bg: #16171d;
+    --border: #2e303a;
+  }
+
+
+}
+
+/* 全局隐藏所有元素滚动条，但保留滚动能力 */
+* {
+  /* 兼容 IE、旧版 Edge */
+  -ms-overflow-style: none;
+  /* 兼容 Firefox、移动端现代浏览器 */
+  scrollbar-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* 兼容 Webkit 内核（桌面端 Chrome、Safari、新版 Edge 等） */
+*::-webkit-scrollbar {
+  display: none !important;
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+}
