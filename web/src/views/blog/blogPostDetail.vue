@@ -2,11 +2,15 @@
 import { ref, watch, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { MdPreview, MdCatalog } from 'md-editor-v3'
-import 'md-editor-v3/lib/style.css';
 import 'md-editor-v3/lib/preview.css';
 import type { BlogDetail } from '@/features/blog/types'
 import { BlogPostApi } from '@/features/blog/api'
 import LikeButton from '@/features/blog/components/love.vue'
+
+// import { MdEditor } from 'md-editor-v3';
+// import 'md-editor-v3/lib/style.css';
+
+// const text = ref<string>('[官网](https://www.meowmemoirs.cn/)')
 
 const route = useRoute()
 const scrollElement = document.documentElement
@@ -25,7 +29,7 @@ watch(
         if (!newId) return
         const { data } = await BlogPostApi.PostBlogPostDetail(newId)
         blogDetail.value = data.blog
-        console.log(blogDetail.value)
+        // console.log(blogDetail.value)
     },
     { immediate: true }
 )
@@ -47,18 +51,21 @@ watch(
             <li v-for="tag in blogDetail?.tags" :key="tag.id" :style="{ backgroundColor: tag.tagColor }">
                 {{ tag.tagName }}</li>
         </ul>
-        <MdPreview v-if="blogDetail" :id="`${blogDetail.id}`" :modelValue="blogDetail.content" />
-        <MdCatalog v-if="blogDetail" :editorId="`${blogDetail.id}`" :scrollElement="scrollElement" />
+        <!-- <MdEditor v-if="text" v-model="text" /> -->
+        <MdPreview v-if="blogDetail" :id="`mmblog-${blogDetail.id}`" :modelValue="blogDetail.content" />
+        <MdCatalog v-if="blogDetail" :editorId="`mmblog-${blogDetail.id}`" :scrollElement="scrollElement" />
     </div>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
 .blog {
     display: flex;
     flex-direction: column;
     gap: 20px;
     max-width: 800px;
     margin: 20px auto;
+    margin-top: var(--header-h);
+
 
     .view-count {
         display: flex;

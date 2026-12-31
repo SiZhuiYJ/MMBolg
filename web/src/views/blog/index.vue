@@ -20,8 +20,12 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-ul {
+h1 {
+    margin-top: var(--header-h);
 
+}
+
+ul {
     display: flex;
     align-items: center;
     flex-direction: column;

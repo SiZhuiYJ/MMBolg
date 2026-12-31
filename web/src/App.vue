@@ -80,7 +80,7 @@ import { ref, useTemplateRef, onMounted, onUnmounted, nextTick } from 'vue'
 }
 
 .main {
-    margin-top: var(--header-h);
+    /* margin-top: var(--header-h); */
 }
 
 .footer {
